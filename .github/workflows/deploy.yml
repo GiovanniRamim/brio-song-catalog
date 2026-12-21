@@ -27,8 +27,18 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Configure Pages base path
+        id: pages-config
+        shell: bash
+        run: |
+          if [ -f public/CNAME ]; then
+            echo "base_href=/" >> "$GITHUB_OUTPUT"
+          else
+            repository_name="${GITHUB_REPOSITORY#*/}"
+            echo "base_href=/$repository_name/" >> "$GITHUB_OUTPUT"
+          fi
       - name: Build site
-        run: npm run build -- --base-href /gothify-catalog/
+        run: npm run build -- --base-href "${{ steps.pages-config.outputs.base_href }}"
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
