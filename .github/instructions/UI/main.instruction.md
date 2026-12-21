@@ -16,7 +16,7 @@
 
 ### Panels:
 All panels work as wrappers for other content.
-- Panel: Building blocks of the app. Static wrapper. It reflects any other content via ng-content.
+- Panel: Building blocks of the app. Static wrapper. It reflects any other content via ng-content. All panels are scrollable.
 - Modal: A centralized, static modal. It reflects any other content via ng-content.
 - Floating: A panel that can be dragged around the app. Can be closed by an X button on the top corner.  It reflects any other content via ng-content.
 - Dropdown: A panel that appears below the mouse/touch and disapears by clicking outside or in the X on the corner.  It reflects any other content via ng-content.
