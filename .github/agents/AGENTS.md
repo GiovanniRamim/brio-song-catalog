@@ -1,3 +1,6 @@
+# Brio Music Catalog
+Brio is an Angular library for song catalogs, YouTube playback, queues, playlists, and playback history. It provides behavior and typed state—not a page layout or visual theme. Each app owns its markup, CSS, and song source.
+
 ## Tech stack:
 - Angular 21
 - Pure CSS
