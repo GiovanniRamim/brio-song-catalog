@@ -1,4 +1,4 @@
-# The Gothify
+# Brio: A simple song catalog built on Angular
 
 A Brio-powered playlist for young bats. Brio provides song-catalog and playback behavior as an Angular library; the host app owns the page layout, CSS, and song data.
 
