@@ -96,6 +96,32 @@
           }
         }
       }
+    },
+    "brio": {
+      "projectType": "library",
+      "root": "projects/brio",
+      "sourceRoot": "projects/brio/src",
+      "prefix": "brio",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/brio/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/brio/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/brio/tsconfig.spec.json"
+          }
+        }
+      }
     }
   }
 }

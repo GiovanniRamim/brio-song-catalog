@@ -1,12 +1,14 @@
 import { Component } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { CatalogControllerDirective } from './directives/catalog-controller.directive';
+import {
+  CatalogControllerDirective,
+  PlaybackControlsDirective,
+  PlaylistControlsDirective,
+  QueueControlsDirective,
+  RecordControlsDirective,
+  YoutubePlayerDirective,
+} from '@brio/song-catalog';
 import { NavigationDirective } from './directives/navigation.directive';
-import { PlaybackControlsDirective } from './directives/playback-controls.directive';
-import { PlaylistControlsDirective } from './directives/playlist-controls.directive';
-import { QueueControlsDirective } from './directives/queue-controls.directive';
-import { RecordControlsDirective } from './directives/record-controls.directive';
-import { YoutubePlayerDirective } from './directives/youtube-player.directive';
 import { PanelComponent } from './ui/components/panel/panel.component';
 
 @Component({

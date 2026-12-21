@@ -3,10 +3,12 @@
   "version": "1.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build",
-    "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "start": "npm run build:library && ng serve gothify-catalog",
+    "build:library": "ng build brio",
+    "build:app": "ng build gothify-catalog",
+    "build": "npm run build:library && npm run build:app",
+    "watch": "npm run build:library && ng build gothify-catalog --watch --configuration development",
+    "test": "ng test brio"
   },
   "private": true,
   "packageManager": "npm@11.6.2",
@@ -25,6 +27,7 @@
     "@angular/cli": "^21.2.29",
     "@angular/compiler-cli": "^21.2.0",
     "jsdom": "^29.1.1",
+    "ng-packagr": "^21.2.0",
     "prettier": "^3.8.1",
     "typescript": "~5.9.2",
     "vitest": "^4.1.12"

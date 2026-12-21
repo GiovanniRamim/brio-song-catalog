@@ -3,6 +3,9 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
+    "paths": {
+      "@brio/song-catalog": ["./dist/brio"]
+    },
     "strict": true,
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
@@ -26,6 +29,12 @@
   "references": [
     {
       "path": "./tsconfig.app.json"
+    },
+    {
+      "path": "./projects/brio/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/brio/tsconfig.spec.json"
     }
   ]
 }
