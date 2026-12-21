@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "brio-song-catalog": {
+    "gothify-catalog": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:class": {
@@ -80,10 +80,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "brio-song-catalog:build:production"
+              "buildTarget": "gothify-catalog:build:production"
             },
             "development": {
-              "buildTarget": "brio-song-catalog:build:development"
+              "buildTarget": "gothify-catalog:build:development"
             }
           },
           "defaultConfiguration": "development"
