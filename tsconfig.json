@@ -31,10 +31,10 @@
       "path": "./tsconfig.app.json"
     },
     {
-      "path": "./projects/brio/tsconfig.lib.json"
+      "path": "./brio/tsconfig.lib.json"
     },
     {
-      "path": "./projects/brio/tsconfig.spec.json"
+      "path": "./brio/tsconfig.spec.json"
     }
   ]
 }
