@@ -13,6 +13,8 @@ import {
 import { ViberatoSongProgressBarComponent, ViberatoVolumeBarComponent } from '../components/bars.component';
 import { ViberatoButtonComponent } from '../components/button.component';
 import { ViberatoLoaderComponent } from '../components/panels.component';
+import { ViberatoSongSubtitleComponent } from '../components/song-subtitle.component';
+import { ViberatoSongTitleComponent } from '../components/song-title.component';
 
 @Component({
   selector: 'viberato-music-player',
@@ -20,6 +22,8 @@ import { ViberatoLoaderComponent } from '../components/panels.component';
   imports: [
     ViberatoButtonComponent,
     ViberatoLoaderComponent,
+    ViberatoSongTitleComponent,
+    ViberatoSongSubtitleComponent,
     ViberatoSongProgressBarComponent,
     ViberatoVolumeBarComponent,
     ViberatoPlaySongDirective,
@@ -31,16 +35,17 @@ import { ViberatoLoaderComponent } from '../components/panels.component';
     ViberatoRepeatSongOnceDirective,
     ViberatoRepeatSongAlwaysDirective,
   ],
-  template: `<p aria-live="polite">
-      @if (song(); as current) {
-        <strong>{{ current.title }}</strong> {{ current.artist }} ({{ state() }})
+  template: `<div aria-live="polite">
+      @if (song()) {
+        <viberato-song-title />
+        <viberato-song-subtitle /> ({{ state() }})
       } @else {
         No song selected
       }
       @if (loading()) {
         <viberato-loader />
       }
-    </p>
+    </div>
     <viberato-song-progress-bar [currentTime]="currentTime()" [duration]="duration()" (seek)="seek.emit($event)" />
     <div class="b-row b-gap b-wrap">
       <viberato-button viberatoPreviousSong>Previous</viberato-button>

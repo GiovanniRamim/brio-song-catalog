@@ -22,6 +22,11 @@ export interface QueueEntry {
   song: Song;
 }
 
+export interface GenericTableColumn<T = unknown> {
+  label: string;
+  value: (row: T) => unknown;
+}
+
 export type PlaybackState = 'Playing' | 'Paused' | 'Stopped' | 'Empty';
 export type RepeatMode = 'off' | 'once' | 'always';
 

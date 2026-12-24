@@ -33,6 +33,10 @@ interface PlaylistSong { playlistId: string; song: Song; }
 | `viberatoShuffleSong` | none | `shuffle()` | Randomizes playback order | Never mutate the stored catalog |
 | `viberatoRepeatSongOnce` | none | `setRepeat('once')` | Replays current song one time | Then reset to `'off'` |
 | `viberatoRepeatSongAlways` | none | `setRepeat('always')` | Repeats until turned off | Activating again: `'off'` |
+| `viberatoSongTitle` | none | `getSongTitle()` | Displays the title of the current song |  |
+| `viberatoSongSubtitle` | none | `getSongSubtitle()` | Displays the subtitle or secondary text of the current song |  |
+
+
 
 ## Queue (`ViberatoQueueService`)
 

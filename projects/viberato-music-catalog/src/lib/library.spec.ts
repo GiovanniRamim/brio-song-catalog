@@ -13,6 +13,10 @@ import {
   ViberatoPlaySongDirective,
   ViberatoPlaylistService,
   ViberatoQueueService,
+  ViberatoSongSubtitleDirective,
+  ViberatoSongTitleDirective,
+  ViberatoSubtitleComponent,
+  ViberatoTitleComponent,
   ViberatoYoutubeService,
 } from '../public-api';
 
@@ -28,6 +32,20 @@ const songs = [song('one'), song('two'), song('three')];
 class HostComponent {
   song = songs[0];
 }
+
+@Component({
+  imports: [
+    ViberatoTitleComponent,
+    ViberatoSubtitleComponent,
+    ViberatoSongTitleDirective,
+    ViberatoSongSubtitleDirective,
+  ],
+  template: `<viberato-title>Catalog</viberato-title>
+    <viberato-subtitle>Featured</viberato-subtitle>
+    <h1 viberatoSongTitle></h1>
+    <h2 viberatoSongSubtitle></h2>`,
+})
+class TitleHostComponent {}
 
 describe('viberato-music-catalog', () => {
   let playback: ViberatoPlaybackService;
@@ -111,5 +129,22 @@ describe('viberato-music-catalog', () => {
     playlists.addSong(id, songs[0]);
     playlists.addSong(id, songs[0]);
     expect(playlists.findById(id)?.songs.length).toBe(1);
+  });
+
+  it('renders title wrappers and updates current-song title and subtitle', () => {
+    const fixture = TestBed.createComponent(TitleHostComponent);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('viberato-title h1').textContent).toBe('Catalog');
+    expect(fixture.nativeElement.querySelector('viberato-subtitle h2').textContent).toBe('Featured');
+
+    playback.play(songs[0]);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[viberatoSongTitle]').textContent).toBe('one');
+    expect(fixture.nativeElement.querySelector('[viberatoSongSubtitle]').textContent).toBe('A');
+
+    playback.play(songs[1]);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[viberatoSongTitle]').textContent).toBe('two');
+    expect(playback.getSongSubtitle()).toBe('A');
   });
 });

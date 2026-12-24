@@ -16,32 +16,56 @@
 
 ### Panels:
 All panels work as wrappers for other content.
-- Panel: Building blocks of the app. Static wrapper. It reflects any other content via ng-content. All panels are scrollable.
-- Modal: A centralized, static modal. It reflects any other content via ng-content.
-- Floating: A panel that can be dragged around the app. Can be closed by an X button on the top corner.  It reflects any other content via ng-content.
-- Dropdown: A panel that appears below the mouse/touch and disapears by clicking outside or in the X on the corner.  It reflects any other content via ng-content.
+
+| Component | Description |
+|---|---|
+| Panel | Building block of the app. Static wrapper that reflects other content via `ng-content`. All panels are scrollable. |
+| Modal | Centralized, static modal that reflects other content via `ng-content`. |
+| Floating | Draggable panel that reflects other content via `ng-content`. It can be closed with an X button in the top corner. |
+| Dropdown | Panel that appears below the mouse or touch position and disappears when the user clicks outside or on the X button in its corner. It reflects other content via `ng-content`. |
 
 ### Bars:
-- VolumeBar: Interactive sound volume.
-- SongProgressBar: Interactive progress bar for the song.
+
+| Component | Description |
+|---|---|
+| VolumeBar | Interactive sound volume control. |
+| SongProgressBar | Interactive progress bar for the current song. |
 
 ### Buttons:
-- PlaySong: Play current song.
-- PauseSong: Pause current Song
-- NextSong: Next Song.
-- PreviousSong: Previous song.
-- SongVolume: Sets Playback Volume
-- AddSongToQueue: Add songs to Queue.
-- AddSongToPlaylist: Add songs to Playlist
-- RemoveSongFromPlaylist: Removes song from Playlist.
-- RemoveSongFromQueue: Removes song from Queue.
-- ShuffleSongs: Shuffles the Active Queue.
-- RepeatPlaylist:  A button that reflects the "Repeat Playlist" setting. ON and OFF.
-- RepeatQueue: A button that reflects the "Repeat Queue" setting. ON and OFF. 
+
+| Component | Description |
+|---|---|
+| PlaySong | Plays the current song. |
+| PauseSong | Pauses the current song. |
+| NextSong | Skips to the next song. |
+| PreviousSong | Returns to the previous song. |
+| SongVolume | Sets the playback volume. |
+| AddSongToQueue | Adds a song to the queue. |
+| AddSongToPlaylist | Adds a song to a playlist. |
+| RemoveSongFromPlaylist | Removes a song from a playlist. |
+| RemoveSongFromQueue | Removes a song from the queue. |
+| ShuffleSongs | Shuffles the active queue. |
+| RepeatPlaylist | Reflects and toggles the repeat playlist setting between ON and OFF. |
+| RepeatQueue | Reflects and toggles the repeat queue setting between ON and OFF. |
+
+### Titles and text:
+
+| Component | Description |
+|---|---|
+| Title | Wrapper for a header element that semantically defines its content as a title. |
+| Subtitle | Wrapper for a header element that semantically defines its content as a subtitle. |
+| SongTitle | Always displays the title of the current song. |
+| SongSubtitle | Always displays the subtitle or secondary text of the current song. |
 
 ### Utils:
-- Loader: An indicator that the app is loading. Shown when a song is being loaded on Youtube.
+
+| Component | Description |
+|---|---|
+| Loader | Indicates that the app is loading. Shown while a song is being loaded from YouTube. |
 
 ## Features:
-- Music Player: The main music player. Always visible.
-- Repository Table: A table will all available songs, described in the CSV.
+
+| Component | Description |
+|---|---|
+| MusicPlayer | The main music player. Always visible. |
+| GenericTable | A reusable table component whose mapping is defined by its inputs. |

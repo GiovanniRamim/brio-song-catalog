@@ -1,6 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
 import {
   ViberatoCreatePlaylistDirective,
+  ViberatoAddSongOnPlaylistDirective,
+  ViberatoAddSongToQueueDirective,
   ViberatoDeletePlaylistDirective,
   ViberatoMinimizeYoutubeVideoFrameDirective,
   ViberatoOpenMenuDirective,
@@ -17,7 +19,7 @@ import {
   ViberatoDropdownComponent,
   ViberatoLoaderComponent,
   ViberatoMusicPlayerComponent,
-  ViberatoRepositoryTableComponent,
+  ViberatoGenericTableComponent,
   ViberatoYoutubeFrameComponent,
   ViberatoCatalogService,
   ViberatoPlaybackService,
@@ -25,6 +27,9 @@ import {
   ViberatoQueueService,
   ViberatoSongsRecordService,
   ViberatoYoutubeService,
+  ViberatoPlaySongDirective,
+  GenericTableColumn,
+  Song,
 } from 'viberato-music-catalog';
 
 type Section = 'Repository' | 'Queue' | 'Playlists' | 'History';
@@ -33,6 +38,8 @@ type Section = 'Repository' | 'Queue' | 'Playlists' | 'History';
   selector: 'app-root',
   imports: [
     ViberatoCreatePlaylistDirective,
+    ViberatoAddSongOnPlaylistDirective,
+    ViberatoAddSongToQueueDirective,
     ViberatoDeletePlaylistDirective,
     ViberatoMinimizeYoutubeVideoFrameDirective,
     ViberatoOpenMenuDirective,
@@ -49,8 +56,9 @@ type Section = 'Repository' | 'Queue' | 'Playlists' | 'History';
     ViberatoDropdownComponent,
     ViberatoLoaderComponent,
     ViberatoMusicPlayerComponent,
-    ViberatoRepositoryTableComponent,
+    ViberatoGenericTableComponent,
     ViberatoYoutubeFrameComponent,
+    ViberatoPlaySongDirective,
   ],
   templateUrl: './app.html',
 })
@@ -70,6 +78,10 @@ export class App {
   readonly about = signal(false);
   readonly floating = signal(false);
   readonly dropdown = signal(false);
+  readonly repositoryColumns: readonly GenericTableColumn<Song>[] = [
+    { label: 'Title', value: (song) => song.title },
+    { label: 'Artist', value: (song) => song.artist },
+  ];
 
   constructor() {
     this.catalog.load();

@@ -48,6 +48,18 @@ export const AddToPlaylist = clickStory('[viberatoAddSongOnPlaylist]="target"', 
 export const RemoveFromPlaylist = clickStory('[viberatoRemoveSongFromPlaylist]="target"', playlist.removeSong, 'p1', song.id);
 export const ShowVideo = clickStory('viberatoShowYoutubeVideoFrame', youtube.setFrameExpanded, true);
 export const MinimizeVideo = clickStory('viberatoMinimizeYoutubeVideoFrame', youtube.setFrameExpanded, false);
+export const SongTitle: StoryObj = {
+  render: () => ({ template: `<h1 viberatoSongTitle></h1>` }),
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole('heading', { level: 1 })).toHaveTextContent(song.title);
+  },
+};
+export const SongSubtitle: StoryObj = {
+  render: () => ({ template: `<h2 viberatoSongSubtitle></h2>` }),
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole('heading', { level: 2 })).toHaveTextContent(song.artist);
+  },
+};
 
 export const Search: StoryObj = {
   render: () => ({ template: `<p viberatoSearchForSong="night">Searching "night"</p>` }),

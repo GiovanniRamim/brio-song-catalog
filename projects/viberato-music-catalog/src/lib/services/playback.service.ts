@@ -53,6 +53,15 @@ export class ViberatoPlaybackService {
     });
   }
 
+  getSongTitle(): string {
+    return this.currentSong()?.title ?? '';
+  }
+
+  getSongSubtitle(): string {
+    const song = this.currentSong();
+    return song?.artist || song?.album || '';
+  }
+
   /** Plays `song`, or resumes the current one. */
   play(song?: Song, from?: PlaybackSource): void {
     const current = this.currentSong();

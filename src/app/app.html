@@ -59,7 +59,25 @@
     @if (catalog.error(); as error) {
       <p role="alert">{{ error }}</p>
     }
-    <viberato-repository-table [songs]="catalog.results()" [playlists]="playlists.playlists()" />
+    <ng-template #songActions let-song>
+      <viberato-button [small]="true" [viberatoPlaySong]="song" [label]="'Play ' + song.title">Play</viberato-button>
+      <viberato-button [small]="true" [viberatoAddSongToQueue]="song" [label]="'Queue ' + song.title">Queue</viberato-button>
+      @for (playlist of playlists.playlists(); track playlist.id) {
+        <viberato-button
+          [small]="true"
+          [viberatoAddSongOnPlaylist]="{ playlistId: playlist.id, song }"
+        >
+          + {{ playlist.name }}
+        </viberato-button>
+      }
+    </ng-template>
+    <viberato-generic-table
+      [rows]="catalog.results()"
+      [columns]="repositoryColumns"
+      [rowTemplate]="songActions"
+      rowTemplateLabel="Actions"
+      emptyMessage="No songs found."
+    />
   </viberato-panel>
 }
 

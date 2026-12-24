@@ -1,4 +1,4 @@
-import { Directive, inject, input } from '@angular/core';
+import { Directive, effect, ElementRef, inject, input } from '@angular/core';
 import { Song } from '../../core/models/interfaces';
 import { ViberatoPlaybackService } from '../../services/playback.service';
 
@@ -64,5 +64,35 @@ export class ViberatoRepeatSongAlwaysDirective {
   private readonly playback = inject(ViberatoPlaybackService);
   onClick(): void {
     this.playback.setRepeat('always');
+  }
+}
+
+@Directive({
+  selector: '[viberatoSongTitle]',
+  host: { 'aria-live': 'polite' },
+})
+export class ViberatoSongTitleDirective {
+  private readonly playback = inject(ViberatoPlaybackService);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+
+  constructor() {
+    effect(() => {
+      this.host.textContent = this.playback.getSongTitle();
+    });
+  }
+}
+
+@Directive({
+  selector: '[viberatoSongSubtitle]',
+  host: { 'aria-live': 'polite' },
+})
+export class ViberatoSongSubtitleDirective {
+  private readonly playback = inject(ViberatoPlaybackService);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+
+  constructor() {
+    effect(() => {
+      this.host.textContent = this.playback.getSongSubtitle();
+    });
   }
 }

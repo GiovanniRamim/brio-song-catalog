@@ -20,6 +20,8 @@ export const playback = {
   previous: fn(),
   shuffle: fn(),
   setRepeat: fn(),
+  getSongTitle: fn(() => song.title),
+  getSongSubtitle: fn(() => song.artist),
 };
 export const queue = { add: fn(), remove: fn() };
 export const playlist = { create: fn(), delete: fn(), addSong: fn(), removeSong: fn() };
