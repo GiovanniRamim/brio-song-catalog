@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "npm run lib:build && ng serve viberato",
+    "start-demo": "npm run lib:build && ng serve viberato",
     "build": "npm run lib:build && ng build viberato",
     "watch": "ng build --watch --configuration development",
     "test": "ng test viberato-music-catalog --watch=false",
