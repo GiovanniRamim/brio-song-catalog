@@ -27,6 +27,8 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Test
+        run: npm run lib:build && npm test
       - name: Configure Pages base path
         id: pages-config
         shell: bash
@@ -42,7 +44,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/gothify-catalog/browser
+          path: dist/viberato/browser
 
   deploy:
     environment:
