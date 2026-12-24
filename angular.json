@@ -98,6 +98,20 @@
           "options": {
             "tsConfig": "projects/viberato-music-catalog/tsconfig.spec.json"
           }
+        },
+        "storybook": {
+          "builder": "@storybook/angular-vite:start-storybook",
+          "options": {
+            "configDir": "projects/viberato-music-catalog/.storybook",
+            "port": 6006
+          }
+        },
+        "build-storybook": {
+          "builder": "@storybook/angular-vite:build-storybook",
+          "options": {
+            "configDir": "projects/viberato-music-catalog/.storybook",
+            "outputDir": "dist/storybook"
+          }
         }
       }
     }
