@@ -7,6 +7,7 @@
 | `b-wrap` / `b-end` / `b-gap` / `b-grow` | Wrap, align right, spacing, fill |
 | `b-pad` / `b-scroll` | Padding, scrolling |
 | `b-muted` | Secondary text |
+| `b-divider` | Bottom border between rows, e.g. `b-row b-gap b-pad b-divider` |
 | `b-surface` | Background, border and radius |
 | `b-btn` / `b-primary` / `b-sm` | Button, accent color, small text |
 | `b-table` | Table |

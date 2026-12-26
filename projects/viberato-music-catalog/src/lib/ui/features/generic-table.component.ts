@@ -1,11 +1,13 @@
 import { ChangeDetectionStrategy, Component, input, TemplateRef } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { GenericTableColumn } from '../../core/models/interfaces';
+import { ViberatoTableListItemComponent } from '../components/list-item.component';
+import { ViberatoCurrentSongDirective } from '../../directives/playback/current-song.directive';
 
 @Component({
   selector: 'viberato-generic-table',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgTemplateOutlet],
+  imports: [NgTemplateOutlet, ViberatoTableListItemComponent, ViberatoCurrentSongDirective],
   template: `<table class="b-table">
     <thead>
       <tr>
@@ -19,13 +21,15 @@ import { GenericTableColumn } from '../../core/models/interfaces';
     </thead>
     <tbody>
       @for (row of rows(); track trackRow(row, $index)) {
-        <tr>
+        <tr viberato-list-item [viberatoCurrentSong]="$any(row).id">
           @for (column of columns(); track column.label) {
             <td>{{ column.value(row) }}</td>
           }
           @if (rowTemplate(); as template) {
-            <td class="b-row b-gap b-wrap">
-              <ng-container *ngTemplateOutlet="template; context: { $implicit: row }" />
+            <td>
+              <div class="b-row b-gap b-wrap">
+                <ng-container *ngTemplateOutlet="template; context: { $implicit: row }" />
+              </div>
             </td>
           }
         </tr>

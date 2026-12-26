@@ -13,6 +13,7 @@ export const longText = 'A very long title that keeps going to check how the lay
 export const playlists: Playlist[] = [{ id: 'p1', name: 'Favorites', songs: [] }];
 
 export const playback = {
+  currentSong: signal<Song | null>(null),
   play: fn(),
   pause: fn(),
   stop: fn(),

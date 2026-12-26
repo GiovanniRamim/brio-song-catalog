@@ -20,6 +20,7 @@
 .b-pad { padding: var(--b-space); }
 .b-scroll { overflow: auto; }
 .b-muted { color: var(--b-muted); }
+.b-divider { border-bottom: 1px solid var(--b-border); }
 .b-surface { background: var(--b-bg); color: var(--b-text); border: 1px solid var(--b-border); border-radius: var(--b-radius); }
 .b-btn { font: inherit; font-size: var(--b-font); padding: var(--b-space); background: var(--b-bg); color: var(--b-text); border: 1px solid var(--b-border); border-radius: var(--b-radius); cursor: pointer; }
 .b-btn:disabled { opacity: 0.5; cursor: default; }

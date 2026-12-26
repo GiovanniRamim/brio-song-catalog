@@ -23,3 +23,5 @@ export * from './lib/ui/components/title.component';
 export * from './lib/ui/components/subtitle.component';
 export * from './lib/ui/components/song-title.component';
 export * from './lib/ui/components/song-subtitle.component';
+export * from './lib/ui/components/list-item.component';
+export * from './lib/directives/playback/current-song.directive';

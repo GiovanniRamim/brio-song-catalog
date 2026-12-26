@@ -57,6 +57,12 @@ All panels work as wrappers for other content.
 | SongTitle | Always displays the title of the current song. |
 | SongSubtitle | Always displays the subtitle or secondary text of the current song. |
 
+### Lists:
+
+| Component | Description |
+|---|---|
+| ListItem | Static row of a list, used on `li` (content, plus an `actions` slot) or `tr` (table cells). GenericTable uses it for its rows. Highlighted with `--b-accent` through the `viberatoCurrentSong` directive when it matches the current song. |
+
 ### Utils:
 
 | Component | Description |

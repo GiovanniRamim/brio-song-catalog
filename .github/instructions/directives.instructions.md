@@ -35,6 +35,7 @@ interface PlaylistSong { playlistId: string; song: Song; }
 | `viberatoRepeatSongAlways` | none | `setRepeat('always')` | Repeats until turned off | Activating again: `'off'` |
 | `viberatoSongTitle` | none | `getSongTitle()` | Displays the title of the current song |  |
 | `viberatoSongSubtitle` | none | `getSongSubtitle()` | Displays the subtitle or secondary text of the current song |  |
+| `viberatoCurrentSong` | `string` (song ID) | reads `currentSong()` | Adds `b-primary` (`--b-accent` background) and `aria-current` while the ID matches the current song | No current song or no ID: no highlight. Paused or stopped: stays highlighted |
 
 
 
