@@ -25,3 +25,4 @@ export * from './lib/ui/components/song-title.component';
 export * from './lib/ui/components/song-subtitle.component';
 export * from './lib/ui/components/list-item.component';
 export * from './lib/directives/playback/current-song.directive';
+export * from './lib/directives/playback/row-action.directive';

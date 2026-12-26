@@ -1,1 +1,19 @@
 body { margin: 0; padding: var(--b-space); font-family: system-ui, sans-serif; }
+
+/* Gooey bubble background */
+body { min-height: 100vh; box-sizing: border-box; overflow-x: hidden; background: #929af1; }
+.bubbles { --bubble-color: #febef4; position: fixed; inset: auto 0 0; height: 1rem; z-index: -1; pointer-events: none; background: var(--bubble-color); }
+.bubble {
+  position: absolute;
+  left: var(--position);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 100%;
+  background: var(--bubble-color);
+  transform: translate(-50%, 100%);
+  animation: bubble-size var(--time) ease-in var(--delay) infinite, bubble-move var(--time) ease-in var(--delay) infinite;
+}
+.blob-filter { position: fixed; top: 100vh; width: 0; height: 0; }
+@keyframes bubble-size { 0%, 75% { width: var(--size); height: var(--size); } 100% { width: 0; height: 0; } }
+@keyframes bubble-move { from { bottom: -4rem; } to { bottom: var(--distance); } }
+@media (prefers-reduced-motion: reduce) { .bubble { animation-play-state: paused; } }

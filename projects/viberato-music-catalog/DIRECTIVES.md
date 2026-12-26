@@ -36,6 +36,7 @@ interface PlaylistSong { playlistId: string; song: Song; }
 | `viberatoSongTitle` | none | `getSongTitle()` | Displays the title of the current song | |
 | `viberatoSongSubtitle` | none | `getSongSubtitle()` | Displays the subtitle or secondary text of the current song | |
 | `viberatoCurrentSong` | `string` (song ID) | reads `currentSong()` | Adds `currentSong` and `aria-current` while the ID matches the current song | No current song: no highlight |
+| `viberatoRowAction` | `rowAction`: `(row) => void` | `play(row)` by default | Runs when a row is clicked, or on Enter/Space. Built into `viberato-generic-table` | Buttons and fields in the row don't trigger it. Rows that aren't songs need a custom `rowAction` |
 
 ## Queue (`ViberatoQueueService`)
 
