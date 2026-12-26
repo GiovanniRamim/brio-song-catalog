@@ -26,10 +26,10 @@ describe('viberatoCurrentSong', () => {
     };
 
     await fixture.whenStable();
-    expect(row.classList).not.toContain('b-primary');
+    expect(row.classList).not.toContain('currentSong');
     await play('a');
-    expect(row.classList).toContain('b-primary');
+    expect(row.classList).toContain('currentSong');
     await play('b');
-    expect(row.classList).not.toContain('b-primary');
+    expect(row.classList).not.toContain('currentSong');
   });
 });

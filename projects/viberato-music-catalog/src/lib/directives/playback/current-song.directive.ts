@@ -5,7 +5,7 @@ import { ViberatoPlaybackService } from '../../services/playback.service';
 @Directive({
   selector: '[viberatoCurrentSong]',
   host: {
-    '[class.b-primary]': 'isCurrent()',
+    '[class.currentSong]': 'isCurrent()',
     '[attr.aria-current]': 'isCurrent() ? "true" : null',
   },
 })

@@ -55,8 +55,8 @@ export const CurrentSong: StoryObj<Args> = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const row = canvas.getByRole('listitem');
-    await expect(row).not.toHaveClass('b-primary');
+    await expect(row).not.toHaveClass('currentSong');
     await userEvent.click(canvas.getByRole('button', { name: 'Play' }));
-    await expect(row).toHaveClass('b-primary');
+    await expect(row).toHaveClass('currentSong');
   },
 };

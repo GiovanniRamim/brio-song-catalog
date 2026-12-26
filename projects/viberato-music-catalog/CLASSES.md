@@ -6,6 +6,7 @@
 | `b-row` | Horizontal flex, centered vertically |
 | `b-wrap` / `b-end` / `b-gap` / `b-grow` | Wrap, align right, spacing, fill |
 | `b-pad` / `b-scroll` | Padding, scrolling |
+| `currentSong` | Current song highlight, added by `viberatoCurrentSong`. Colors: `--b-accent`, `--accent-font-color`. Override the class in a global stylesheet |
 | `b-muted` | Secondary text |
 | `b-divider` | Bottom border between rows, e.g. `b-row b-gap b-pad b-divider` |
 | `b-surface` | Background, border and radius |
