@@ -15,7 +15,7 @@
     "target": "ES2022",
     "module": "preserve",
     "paths": {
-      "viberato-music-catalog": ["./dist/viberato-music-catalog"]
+      "viberato-ui": ["./dist/viberato-ui"]
     }
   },
   "angularCompilerOptions": {
@@ -33,10 +33,10 @@
       "path": "./tsconfig.spec.json"
     },
     {
-      "path": "./projects/viberato-music-catalog/tsconfig.lib.json"
+      "path": "./projects/viberato-ui/tsconfig.lib.json"
     },
     {
-      "path": "./projects/viberato-music-catalog/tsconfig.spec.json"
+      "path": "./projects/viberato-ui/tsconfig.spec.json"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "name": "viberato-music-catalog",
+  "name": "viberato-ui",
   "version": "0.1.0",
   "peerDependencies": {
     "@angular/common": "^21.2.0",

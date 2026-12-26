@@ -31,7 +31,7 @@
               }
             ],
             "styles": [
-              "dist/viberato-music-catalog/styles/viberato.css",
+              "dist/viberato-ui/styles/viberato.css",
               "src/styles.css"
             ]
           },
@@ -76,20 +76,20 @@
         }
       }
     },
-    "viberato-music-catalog": {
+    "viberato-ui": {
       "projectType": "library",
-      "root": "projects/viberato-music-catalog",
-      "sourceRoot": "projects/viberato-music-catalog/src",
+      "root": "projects/viberato-ui",
+      "sourceRoot": "projects/viberato-ui/src",
       "prefix": "viberato",
       "architect": {
         "build": {
           "builder": "@angular/build:ng-packagr",
           "configurations": {
             "production": {
-              "tsConfig": "projects/viberato-music-catalog/tsconfig.lib.prod.json"
+              "tsConfig": "projects/viberato-ui/tsconfig.lib.prod.json"
             },
             "development": {
-              "tsConfig": "projects/viberato-music-catalog/tsconfig.lib.json"
+              "tsConfig": "projects/viberato-ui/tsconfig.lib.json"
             }
           },
           "defaultConfiguration": "production"
@@ -97,20 +97,20 @@
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
-            "tsConfig": "projects/viberato-music-catalog/tsconfig.spec.json"
+            "tsConfig": "projects/viberato-ui/tsconfig.spec.json"
           }
         },
         "storybook": {
           "builder": "@storybook/angular-vite:start-storybook",
           "options": {
-            "configDir": "projects/viberato-music-catalog/.storybook",
+            "configDir": "projects/viberato-ui/.storybook",
             "port": 6006
           }
         },
         "build-storybook": {
           "builder": "@storybook/angular-vite:build-storybook",
           "options": {
-            "configDir": "projects/viberato-music-catalog/.storybook",
+            "configDir": "projects/viberato-ui/.storybook",
             "outputDir": "dist/storybook"
           }
         }

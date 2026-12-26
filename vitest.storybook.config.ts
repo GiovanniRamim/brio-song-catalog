@@ -3,7 +3,7 @@ import { storybookAngularVitest } from '@storybook/angular-vite/vitest';
 import { playwright } from '@vitest/browser-playwright';
 import { defineConfig } from 'vitest/config';
 
-const configDir = 'projects/viberato-music-catalog/.storybook';
+const configDir = 'projects/viberato-ui/.storybook';
 
 export default defineConfig({
   plugins: [storybookAngularVitest(), storybookTest({ configDir })],

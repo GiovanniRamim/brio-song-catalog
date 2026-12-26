@@ -2,7 +2,7 @@
 Ship the classes as a global stylesheet consumers can import.
 
 ### Export
-- Put styles in `projects/viberato-music-catalog/styles/viberato.css`.
+- Put styles in `projects/viberato-ui/styles/viberato.css`.
 - Include it in the build through `assets` in `ng-package.json`, and add an
   `exports` entry for it in the library's `package.json`.
 - Document the import in the README.

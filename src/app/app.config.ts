@@ -1,5 +1,5 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { csvSongLoader, provideViberatoMusicCatalog } from 'viberato-music-catalog';
+import { csvSongLoader, provideViberatoMusicCatalog } from 'viberato-ui';
 
 export const appConfig: ApplicationConfig = {
   providers: [

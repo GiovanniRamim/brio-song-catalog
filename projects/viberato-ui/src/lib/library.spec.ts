@@ -47,7 +47,7 @@ class HostComponent {
 })
 class TitleHostComponent {}
 
-describe('viberato-music-catalog', () => {
+describe('viberato-ui', () => {
   let playback: ViberatoPlaybackService;
   let queue: ViberatoQueueService;
 

@@ -1,5 +1,5 @@
 ## Task
-Add Storybook to test `viberato-music-catalog` components in isolation.
+Add Storybook to test `viberato-ui` components in isolation.
 
 ## Setup
 - Read the current Storybook docs for Angular and choose the framework

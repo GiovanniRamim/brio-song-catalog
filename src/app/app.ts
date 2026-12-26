@@ -30,7 +30,7 @@ import {
   ViberatoPlaySongDirective,
   GenericTableColumn,
   Song,
-} from 'viberato-music-catalog';
+} from 'viberato-ui';
 
 type Section = 'Repository' | 'Queue' | 'Playlists' | 'History';
 

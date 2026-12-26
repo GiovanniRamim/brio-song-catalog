@@ -1,4 +1,4 @@
-# viberato-music-catalog: Directive Catalog
+# viberato-ui: Directive Catalog
 
 Source of truth for implementing and using the library's directives.
 
@@ -12,7 +12,7 @@ Source of truth for implementing and using the library's directives.
 6. If code and catalog disagree, or a behavior is not defined here, stop and ask.
 7. Any change to a selector, input or behavior must update this file in the same commit.
 
-Paths are relative to `projects/viberato-music-catalog/`. Service method names are the intended contract: if the code already uses other names, report it before renaming.
+Paths are relative to `projects/viberato-ui/`. Service method names are the intended contract: if the code already uses other names, report it before renaming.
 
 ## Types
 
@@ -103,4 +103,4 @@ export class SongRowComponent {
 - Matches the selector, input, call and edge cases above.
 - Has a unit test for the action and each edge case.
 - Is exported from `public-api.ts`.
-- `ng build viberato-music-catalog` and tests pass.
+- `ng build viberato-ui` and tests pass.
